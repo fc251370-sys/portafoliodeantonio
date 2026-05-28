@@ -103,39 +103,47 @@
                 <div
                     class="w-full mb-6 lg:mb-0 mx-auto relative bg-white text-center dark:bg-[#111111] px-6 rounded-[20px] mt-[180px] md:mt-[220px] lg:mt-0">
                     <!-- profile image -->
-                    <img src="{{asset('images/LOGO.png')}}"
+                    <img src="{{ $profile && $profile->photo_path ? asset('storage/' . $profile->photo_path) : asset('images/LOGO.png') }}"
                         class="w-[240px] absolute left-[50%] transform -translate-x-[50%] h-[240px] drop-shadow-xl mx-auto rounded-[20px] -mt-[140px]"
-                        alt="about" />
+                        alt="Foto de perfil" />
                     <div class="pt-[100px] pb-8">
-                        <h2 class="mt-6 mb-1 text-[26px] font-semibold dark:text-white"> Oscar Romero </h2>
-                        <h3
-                            class="mb-4 text-[#7B7B7B] inline-block dark:bg-[#1D1D1D] px-5 py-1.5 rounded-lg dark:text-[#A6A6A6]">
-                            Software developer </h3>
+                        <h2 class="mt-6 mb-1 text-[26px] font-semibold dark:text-white">
+                            {{ $profile ? $profile->full_name : 'Tu Nombre' }}
+                        </h2>
+                        <h3 class="mb-4 text-[#7B7B7B] inline-block dark:bg-[#1D1D1D] px-5 py-1.5 rounded-lg dark:text-[#A6A6A6]">
+                            {{ $profile->title ?? 'Título Profesional' }}
+                        </h3>
                         <div class="flex justify-center space-x-3">
-                            <!-- facebook icon and link -->
-                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
-                                <span class="socialbtn text-[#1773EA]">
-                                    <i class="fa-brands fa-facebook-f"></i>
-                                </span>
+                            @if($profile && $profile->facebook_url)
+                            <a href="{{ $profile->facebook_url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="socialbtn text-[#1773EA]"><i class="fa-brands fa-facebook-f"></i></span>
                             </a>
-                            <!-- twitter icon and link -->
-                            <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer">
-                                <span class="socialbtn text-[#1C9CEA]">
-                                    <i class="fa-brands fa-twitter"></i>
-                                </span>
+                            @endif
+                            @if($profile && $profile->twitter_url)
+                            <a href="{{ $profile->twitter_url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="socialbtn text-[#1C9CEA]"><i class="fa-brands fa-twitter"></i></span>
                             </a>
-                            <!-- dribbble icon and link -->
-                            <a href="https://dribbble.com/" target="_blank" rel="noopener noreferrer">
-                                <span class="socialbtn text-[#e14a84]">
-                                    <i class="fa-brands fa-dribbble"></i>
-                                </span>
+                            @endif
+                            @if($profile && $profile->instagram_url)
+                            <a href="{{ $profile->instagram_url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="socialbtn text-[#e14a84]"><i class="fa-brands fa-instagram"></i></span>
                             </a>
-                            <!-- linkedin icon and link -->
-                            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-                                <span class="socialbtn text-[#0072b1]">
-                                    <i class="fa-brands fa-linkedin-in"></i>
-                                </span>
+                            @endif
+                            @if($profile && $profile->linkedin_url)
+                            <a href="{{ $profile->linkedin_url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="socialbtn text-[#0072b1]"><i class="fa-brands fa-linkedin-in"></i></span>
                             </a>
+                            @endif
+                            @if($profile && $profile->github_url)
+                            <a href="{{ $profile->github_url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="socialbtn text-[#fff]"><i class="fa-brands fa-github"></i></span>
+                            </a>
+                            @endif
+                            @if($profile && $profile->youtube_url)
+                            <a href="{{ $profile->youtube_url }}" target="_blank" rel="noopener noreferrer">
+                                <span class="socialbtn text-[#FF0000]"><i class="fa-brands fa-youtube"></i></span>
+                            </a>
+                            @endif
                         </div>
                         <!-- personal infomation start -->
                         <div class="p-7 rounded-2xl mt-7 bg-[#F3F6F6] dark:bg-[#1D1D1D]">
@@ -145,7 +153,7 @@
                                 </span>
                                 <div class="text-left ml-2.5">
                                     <p class="text-xs text-[#44566C] dark:text-[#A6A6A6]"> Teléfono </p>
-                                    <p class="dark:text-white">+503 7262 7854</p>
+                                    <p class="dark:text-white">{{ $profile->phone ?? '—' }}</p>
                                 </div>
                             </div>
                             <div class="flex border-b border-[#E3E3E3] dark:border-[#3D3A3A] py-2.5">
@@ -154,7 +162,7 @@
                                 </span>
                                 <div class="text-left ml-2.5">
                                     <p class="text-xs text-[#44566C] dark:text-[#A6A6A6]"> Email </p>
-                                    <p class="dark:text-white">example@mail.com</p>
+                                    <p class="dark:text-white">{{ $profile->email ?? '—' }}</p>
                                 </div>
                             </div>
                             <div class="flex border-b border-[#E3E3E3] dark:border-[#3D3A3A] py-2.5">
@@ -163,7 +171,7 @@
                                 </span>
                                 <div class="text-left ml-2.5">
                                     <p class="text-xs text-[#44566C] dark:text-[#A6A6A6]"> Dirección </p>
-                                    <p class="dark:text-white">San Salvador, El Salvador</p>
+                                    <p class="dark:text-white">{{ $profile->address ?? '—' }}</p>
                                 </div>
                             </div>
                             <div class="flex py-2.5">
@@ -172,14 +180,21 @@
                                 </span>
                                 <div class="text-left ml-2.5">
                                     <p class="text-xs text-[#44566C] dark:text-[#A6A6A6]"> Año de nacimiento </p>
-                                    <p class="dark:text-white">26 Dic, 1996</p>
+                                    <p class="dark:text-white">{{ $profile ? $profile->formatted_birth_date : '—' }}</p>
                                 </div>
                             </div>
                         </div>
                         <!-- personal infomation end-->
                         <!-- dowanload button -->
-                        <button class="dowanload-btn">
-                            <img class="mr-3" src="{{asset('images/icons/dowanload.png')}}" alt="icon" /> Descargar CV </button>
+                        @if($profile && $profile->cv_path)
+                        <a href="{{ asset('storage/' . $profile->cv_path) }}" download class="dowanload-btn" style="display:inline-flex;align-items:center;text-decoration:none;">
+                            <img class="mr-3" src="{{asset('images/icons/dowanload.png')}}" alt="icon" /> Descargar CV
+                        </a>
+                        @else
+                        <button class="dowanload-btn" disabled style="opacity:.5;cursor:not-allowed;">
+                            <img class="mr-3" src="{{asset('images/icons/dowanload.png')}}" alt="icon" /> Descargar CV
+                        </button>
+                        @endif
                     </div>
                 </div>
             </div>
